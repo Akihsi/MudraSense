@@ -1,0 +1,507 @@
+/* ------------------------------------------------------
+   GLOBAL RESET & BASE TYPOGRAPHY
+------------------------------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #4ea8de;
+    --primary-hover: #3b82f6;
+    --accent-color: #5e60ce;
+    --dark-bg: #1b1d23;
+    --body-bg: #f3f5fa;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-subtle: #64748b;
+    --border-radius: 16px;
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+    background-color: var(--body-bg);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+/* ------------------------------------------------------
+   CUSTOM NAVBAR (GLASSMORPHIC & STICKY)
+------------------------------------------------------ */
+.custom-navbar {
+    background: rgba(27, 29, 35, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 12px 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.brand-highlight {
+    color: var(--primary-color);
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(78, 168, 222, 0.3);
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link-item {
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-link-item:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-link-item.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(94, 96, 206, 0.35);
+}
+
+/* ------------------------------------------------------
+   HEADER HERO BANNER
+------------------------------------------------------ */
+.app-header {
+    background: linear-gradient(135deg, #5e60ce, #4ea8de);
+    color: white;
+    padding: 35px 20px;
+    box-shadow: 0 4px 20px rgba(94, 96, 206, 0.25);
+}
+
+.header-title {
+    font-weight: 800;
+    font-size: 2.4rem;
+    letter-spacing: -0.5px;
+}
+
+.header-subtitle {
+    font-size: 1.05rem;
+    opacity: 0.95;
+    font-weight: 400;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ------------------------------------------------------
+   MAIN CARDS & DASHBOARD UI
+------------------------------------------------------ */
+.card {
+    border-radius: var(--border-radius);
+    background: var(--card-bg);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.card:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
+}
+
+.selection-card {
+    background: #ffffff;
+    border-left: 6px solid var(--primary-color) !important;
+}
+
+.custom-select {
+    border-radius: 10px;
+    border: 1.5px solid #e2e8f0;
+    padding: 12px 16px;
+    font-size: 1rem;
+    color: var(--text-main);
+    background-color: #f8fafc;
+}
+
+.custom-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(78, 168, 222, 0.15) !important;
+}
+
+/* ------------------------------------------------------
+   LIVE CAMERA CONTAINER & READOUT
+------------------------------------------------------ */
+.video-container-box {
+    background: #0f172a;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.video-container-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.9);
+    z-index: 2;
+    transition: opacity 0.4s ease;
+}
+
+.video-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.live-readout-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.live-result-display {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+}
+
+.result-badge-label {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.confidence-progress {
+    height: 8px;
+    border-radius: 4px;
+    background-color: #e2e8f0;
+    overflow: hidden;
+}
+
+.confidence-progress-bar {
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    height: 100%;
+    transition: width 0.4s ease;
+}
+
+/* Active Status Pulse Badge */
+.bg-live-active {
+    background-color: #22c55e !important;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* ------------------------------------------------------
+   BUTTONS & INPUTS
+------------------------------------------------------ */
+.btn-primary {
+    background: linear-gradient(135deg, #4ea8de, #3b82f6);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(78, 168, 222, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(78, 168, 222, 0.4);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-1px);
+}
+
+.file-dropzone {
+    background: #f8fafc;
+    border-color: #cbd5e1 !important;
+    transition: all 0.2s ease;
+}
+
+.file-dropzone:hover {
+    background: #f1f5f9;
+    border-color: var(--primary-color) !important;
+}
+
+/* ------------------------------------------------------
+   FOOTER (FIXED CONTRAST & VISIBILITY)
+------------------------------------------------------ */
+.app-footer {
+    background: var(--dark-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e2e8f0 !important; /* Fixed dark gray text issue */
+    padding: 30px 0;
+}
+
+.app-footer p {
+    font-size: 0.95rem;
+    color: #cbd5e1 !important; /* Brightened text contrast */
+}
+
+.app-footer strong {
+    color: #ffffff;
+}
+
+.footer-links a {
+    color: #94a3b8 !important;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color) !important;
+}
+
+.footer-links span {
+    color: #475569;
+}
+
+/* ------------------------------------------------------
+   RESPONSIVE LAYOUT STYLING
+------------------------------------------------------ */
+@media (max-width: 991px) {
+    .navbar-menu {
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 15px;
+        gap: 6px;
+    }
+    
+    .nav-link-item {
+        padding: 10px 14px;
+        width: 100%;
+    }
+}
+/* Logo Image Styling with Glow Effect */
+.brand-logo-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 0 15px rgba(78, 168, 222, 0.4);
+}
+/* ------------------------------------------------------
+   DIGITAL MUDRA ARCHIVE STYLING
+------------------------------------------------------ */
+
+/* CSS Grid layout for Mudra Cards */
+.mudra-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+/* Card Container & Glassmorphism */
+.mudra-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.mudra-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    border-color: rgba(78, 168, 222, 0.4);
+}
+
+/* Image container & overlay badge */
+.mudra-img-container {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    background-color: #0f172a;
+    overflow: hidden;
+}
+
+.mudra-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.mudra-card:hover .mudra-img {
+    transform: scale(1.05);
+}
+
+.dance-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    letter-spacing: 0.3px;
+}
+
+/* Card Text Content */
+.mudra-body {
+    padding: 18px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.mudra-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.mudra-meaning {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+/* Search and Filter Inputs */
+#mudraSearchInput, #danceFilterSelect {
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.95rem;
+    padding: 9px 14px;
+}
+
+#mudraSearchInput:focus, #danceFilterSelect:focus {
+    border-color: #4ea8de;
+    box-shadow: 0 0 0 3px rgba(78, 168, 222, 0.15);
+}
+
+.input-group-text {
+    border-radius: 10px 0 0 10px;
+    border-color: #cbd5e1;
+}
+
+/* No Results Container */
+.no-results-box {
+    background: #ffffff;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 16px;
+}
+/* ------------------------------------------------------
+   ABOUT PAGE STYLING
+------------------------------------------------------ */
+
+.about-hero-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+    border: 1px solid #e2e8f0;
+}
+
+/* Feature Circles */
+.icon-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-box {
+    transition: transform 0.3s ease;
+}
+
+.feature-box:hover {
+    transform: translateY(-4px);
+}
+
+/* Team Card & Avatar Initials */
+.team-card {
+    transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.07) !important;
+}
+
+.avatar-initials {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.role-badge {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    width: fit-content;
+    margin: 0 auto;
+}

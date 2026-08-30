@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Leaderboard</h2>
+
+<div id="scores"></div>
+
+<h3>Upload Dance Reel</h3>
+<input id="username" placeholder="Your Name">
+<input type="file" id="reelUpload">
+<button class="btn" onclick="uploadReel()">Upload</button>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/leaderboard.js"></script>
+{% endblock %}

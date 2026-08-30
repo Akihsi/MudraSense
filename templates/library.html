@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Archive Header Section -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold mb-1 d-flex align-items-center gap-2 text-dark">
+                <i class="bi bi-journal-bookmark text-primary"></i> Digital Mudra Archive
+            </h2>
+            <p class="text-secondary mb-0">Explore and search through classical dance gestures, meanings, and visual references.</p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="d-flex gap-2 align-items-center">
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                <input type="text" id="mudraSearchInput" class="form-control border-start-0 ps-0 shadow-none" placeholder="Search mudra or meaning...">
+            </div>
+            <select id="danceFilterSelect" class="form-select w-auto shadow-none">
+                <option value="ALL">All Dances</option>
+                <option value="Kathak">Kathak</option>
+                <option value="Bharatanatyam">Bharatanatyam</option>
+                <option value="Kuchipudi">Kuchipudi</option>
+                <option value="Sattriya">Sattriya</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Dynamic Mudra Grid Container -->
+    <div id="libraryContainer" class="mudra-grid"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Complete mudra library dataset
+const mudras = [
+    // Kathak
+    {dance: "Kathak", name: "Aral", meaning: "Gesture of drinking or pouring nectar", img: "https://www.natyasutraonline.com/picturegallery/large/112_04082023075920.jpg"},
+    {dance: "Kathak", name: "Ardhachandra", meaning: "Half moon", img: "https://www.natyasutraonline.com/picturegallery/large/112_03082023120854.jpg"},
+    {dance: "Kathak", name: "Bhramara", meaning: "Bee", img: "https://www.natyasutraonline.com/picturegallery/large/112_20092023120544.jpg"},
+    {dance: "Kathak", name: "Chandrakala", meaning: "Crescent moon", img: "https://www.natyasutraonline.com/picturegallery/large/112_13092023114520.jpg"},
+    {dance: "Kathak", name: "Pataka", meaning: "Flag / stop", img: "https://www.natyasutraonline.com/picturegallery/large/112_02082023103416.jpg"},
+    
+    // Bharatanatyam (Updated with Natyasutraonline sources & new Asamyuta Hastas)
+    {dance: "Bharatanatyam", name: "Pataka", meaning: "Flag / blessing or stopping gesture", img: "https://www.natyasutraonline.com/picturegallery/large/112_02082023103416.jpg"},
+    {dance: "Bharatanatyam", name: "Tripataka", meaning: "Three parts of a flag / crown or tree", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_02082023110248.jpg"},
+    {dance: "Bharatanatyam", name: "Ardhapataka", meaning: "Half flag / leaves or knife", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_03082023084857.jpg"},
+    {dance: "Bharatanatyam", name: "Kartarimukha", meaning: "Arrow shaft / scissors or lightning", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_03082023093643.jpg"},
+    {dance: "Bharatanatyam", name: "Mayura", meaning: "Peacock", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_03082023095814.jpg"},
+    {dance: "Bharatanatyam", name: "Ardhachandra", meaning: "Half moon / spear", img: "https://www.natyasutraonline.com/picturegallery/large/112_03082023120854.jpg"},
+    {dance: "Bharatanatyam", name: "Aral", meaning: "Drinking nectar / strong wind", img: "https://www.natyasutraonline.com/picturegallery/large/112_04082023075920.jpg"},
+    {dance: "Bharatanatyam", name: "Shukatunda", meaning: "Parrot's head / shooting an arrow", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_04082023093548.jpg"},
+    {dance: "Bharatanatyam", name: "Mushti", meaning: "Fist / grasping, courage, or fighting", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_04082023095311.jpg"},
+    {dance: "Bharatanatyam", name: "Shikhara", meaning: "Peak / bow or ringing a bell", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_04082023100255.jpg"},
+    {dance: "Bharatanatyam", name: "Kapittha", meaning: "Elephant apple / holding a flower or veil", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_05082023121140.jpg"},
+    {dance: "Bharatanatyam", name: "Katakamukha", meaning: "Opening of a link / picking flowers or necklace", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_04092023093514.jpg"},
+    {dance: "Bharatanatyam", name: "Suchi", meaning: "Needle / pointing or showing the world", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_13092023072534.jpg"},
+    {dance: "Bharatanatyam", name: "Chandrakala", meaning: "Crescent moon / Shiva's moon", img: "https://www.natyasutraonline.com/picturegallery/large/112_13092023114520.jpg"},
+    {dance: "Bharatanatyam", name: "Padmakosha", meaning: "Lotus bud / fruit or ball", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_19092023111101.jpg"},
+    {dance: "Bharatanatyam", name: "Sarpashirsha", meaning: "Snake head / sacred movement", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_19092023113438.jpg"},
+    {dance: "Bharatanatyam", name: "Mrigashirsha", meaning: "Deer head / women, calling, or cheek", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_19092023122107.jpg"},
+    {dance: "Bharatanatyam", name: "Simhamukha", meaning: "Lion face / salvation or pearl", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_20092023070747.jpg"},
+    {dance: "Bharatanatyam", name: "Kangula", meaning: "Little bell / fruit or water lily", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_20092023072105.jpg"},
+    {dance: "Bharatanatyam", name: "Alapadma", meaning: "Fully bloomed lotus flower", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_20092023091055.jpg"},
+    {dance: "Bharatanatyam", name: "Chatura", meaning: "Clever / sweet taste, gold, or copper", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_20092023115240.jpg"},
+    {dance: "Bharatanatyam", name: "Bhramara", meaning: "Bee / gathering flowers", img: "https://www.natyasutraonline.com/picturegallery/large/112_20092023120544.jpg"},
+    {dance: "Bharatanatyam", name: "Hamsasya", meaning: "Swan beak / wisdom or tying a knot", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_20092023121839.jpg"},
+    {dance: "Bharatanatyam", name: "Hamsapaksha", meaning: "Swan wing / bridge or building", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_21092023072453.jpg"},
+    {dance: "Bharatanatyam", name: "Samdamsa", meaning: "Pinchers / offering or counting", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_21092023091109.jpg"},
+    {dance: "Bharatanatyam", name: "Mukula", meaning: "Flower bud / eating or lotus", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_21092023093108.jpg"},
+    {dance: "Bharatanatyam", name: "Tamrachuda", meaning: "Rooster / crane or camel", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_21092023095945.jpg"},
+    {dance: "Bharatanatyam", name: "Trishula", meaning: "Trident / Lord Shiva or three leaf", img: "https://www.natyasutraonline.com/picturegallery/thumb/112_21092023114356.jpg"},
+
+    // Kuchipudi
+    {dance: "Kuchipudi", name: "Alapadma", meaning: "Fully bloomed lotus", img: "https://www.natyasutraonline.com/picturegallery/large/112_20092023113540.jpg"},
+    {dance: "Kuchipudi", name: "Mayura", meaning: "Peacock", img: "https://png.pngtree.com/png-vector/20241011/ourlarge/pngtree-mayura-hasta-of-indian-dance-bharata-natyam-kuchipudi-odissi-adornment-png-image_14052936.png"},
+    {dance: "Kuchipudi", name: "Pataka", meaning: "Flag / stopping gesture", img: "https://www.natyasutraonline.com/picturegallery/large/112_02082023103416.jpg"},
+
+    // Sattriya
+    {dance: "Sattriya", name: "Bardhaman", meaning: "Gesture showing growing or flourishing", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Mudra_Hasta%2C_Sattriya_dance.jpg/640px-Mudra_Hasta%2C_Sattriya_dance.jpg"},
+    {dance: "Sattriya", name: "Dol", meaning: "Swinging movement / gentle sway", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Sattriya_Dance_Performance.jpg/640px-Sattriya_Dance_Performance.jpg"},
+    {dance: "Sattriya", name: "Makar", meaning: "Crocodile", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Sattriya_dance_pose.jpg/640px-Sattriya_dance_pose.jpg"}
+];
+
+const container = document.getElementById("libraryContainer");
+const searchInput = document.getElementById("mudraSearchInput");
+const filterSelect = document.getElementById("danceFilterSelect");
+
+// Render Mudras Function
+function renderMudras(data) {
+    container.innerHTML = "";
+    
+    if (data.length === 0) {
+        container.innerHTML = `
+            <div class="no-results-box w-100 py-5 text-center">
+                <i class="bi bi-search text-muted fs-1 mb-2 d-block"></i>
+                <h5 class="text-secondary fw-semibold">No mudras found matching your criteria</h5>
+                <p class="text-muted small mb-0">Try searching for a different keyword or resetting your filters.</p>
+            </div>
+        `;
+        return;
+    }
+
+    data.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "mudra-card-wrapper";
+
+        card.innerHTML = `
+            <div class="mudra-card h-100">
+                <div class="mudra-img-container">
+                    <img src="${m.img}" alt="${m.name}" loading="lazy" class="mudra-img">
+                    <span class="badge dance-badge">${m.dance}</span>
+                </div>
+                <div class="mudra-body">
+                    <h5 class="mudra-title">${m.name}</h5>
+                    <p class="mudra-meaning mb-0">${m.meaning}</p>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+// Filter Logic
+function filterData() {
+    const query = searchInput.value.toLowerCase().trim();
+    const selectedDance = filterSelect.value;
+
+    const filtered = mudras.filter(m => {
+        const matchesSearch = m.name.toLowerCase().includes(query) || m.meaning.toLowerCase().includes(query);
+        const matchesDance = selectedDance === "ALL" || m.dance === selectedDance;
+        return matchesSearch && matchesDance;
+    });
+
+    renderMudras(filtered);
+}
+
+// Event Listeners for Live Search & Filtering
+searchInput.addEventListener("input", filterData);
+filterSelect.addEventListener("change", filterData);
+
+// Initial Render
+renderMudras(mudras);
+</script>
+{% endblock %}

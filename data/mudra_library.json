@@ -1,0 +1,587 @@
+[
+  {
+    "Dance": "kathak",
+    "Mudra": "Aral",
+    "Meaning": "Gesture of drinking or pouring nectar"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Ardhachandra",
+    "Meaning": "Half moon"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Ardhapataka",
+    "Meaning": "Half flag"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Bhramara",
+    "Meaning": "Bee"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Chandrakala",
+    "Meaning": "Crescent moon"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Chatur",
+    "Meaning": "Cleverness / small quantity"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Hamsapaksha",
+    "Meaning": "Swan\u2019s wing"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Hamsasya / Hansaasya",
+    "Meaning": "Swan\u2019s beak"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Kangul / Kangoola",
+    "Meaning": "Fruit / round object"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Kapittha / Kapitth",
+    "Meaning": "Holding flowers in worship"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Kartari Mukha / Kartarimukh",
+    "Meaning": "Scissor gesture / separation"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Katak",
+    "Meaning": "Bangle / ornament"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Mayur / Mayura",
+    "Meaning": "Peacock"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Mrighasheesh / Mrigashirsha",
+    "Meaning": "Deer head"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Mukula / Mukul",
+    "Meaning": "Bud of a flower"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Mushti",
+    "Meaning": "Fist"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Padmakosh / Padamkosh",
+    "Meaning": "Lotus bud"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Pataka",
+    "Meaning": "Flag / stop"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Sarpashirsha / Sarpsheesh",
+    "Meaning": "Snake\u2019s head"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Shikhara / Shikhar",
+    "Meaning": "Peak / pinnacle / bow & arrow"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Shukatunda / Shuktund",
+    "Meaning": "Parrot\u2019s beak"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Simhamukha / Sinhamukh",
+    "Meaning": "Lion\u2019s face"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Suchi / Soochi",
+    "Meaning": "Pointing finger"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Tamrachuda / Tamrachud",
+    "Meaning": "Cock\u2019s head"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Tripataka / Tripathaka",
+    "Meaning": "Three\u2013part flag"
+  },
+  {
+    "Dance": "kathak",
+    "Mudra": "Trishula / Trishool",
+    "Meaning": "Trident"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Alapadma",
+    "Meaning": "Fully bloomed lotus"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Arala",
+    "Meaning": "Curved hand / drinking gesture"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Ardhachandra",
+    "Meaning": "Half-moon"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Ardhapataka",
+    "Meaning": "Half-flag"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Bhramara",
+    "Meaning": "Bee"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Chandrakala",
+    "Meaning": "Crescent moon tip / one-digit moon"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Chatura",
+    "Meaning": "Cleverness / small object"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Hamsapaksha",
+    "Meaning": "Swan\u2019s wing"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Hamsasya",
+    "Meaning": "Swan\u2019s beak"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Kangula",
+    "Meaning": "Small bell / fruit stalk"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Kapittha",
+    "Meaning": "Holding flowers or offering / Lakshmi-Saraswati representation"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Kartarimukha",
+    "Meaning": "Scissors / separation"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Katakamukha",
+    "Meaning": "Three-part bracelet / holding a garland"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Mayura",
+    "Meaning": "Peacock"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Mrigashirsha",
+    "Meaning": "Deer\u2019s head"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Mukula",
+    "Meaning": "Bud of a flower"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Mushti",
+    "Meaning": "Fist"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Padmakosha",
+    "Meaning": "Lotus bud / lotus cup"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Pataka",
+    "Meaning": "Flag / stopping gesture"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Samdamsha",
+    "Meaning": "Grasping / pinching repeatedly"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Sarpashirsha",
+    "Meaning": "Serpent\u2019s hood"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Shikhara",
+    "Meaning": "Peak / weapon / holding something"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Shukatunda",
+    "Meaning": "Parrot\u2019s beak"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Simhamukha",
+    "Meaning": "Lion\u2019s face"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Suchi",
+    "Meaning": "Pointing finger"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Tamrachuda",
+    "Meaning": "Cock\u2019s crest"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Tripataka",
+    "Meaning": "Three-part flag"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Trishula",
+    "Meaning": "Trident"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Bangle",
+    "Meaning": "Circular ornament worn on wrist"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Hand",
+    "Meaning": "Palm or human hand used for gestures"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Lady",
+    "Meaning": "Female figure"
+  },
+  {
+    "Dance": "Kuchipudi",
+    "Mudra": "Text",
+    "Meaning": "Written or printed words"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Aarala",
+    "Meaning": "Gesture of drinking or pouring nectar"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Alapadma",
+    "Meaning": "Fully bloomed lotus flower"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Anjali",
+    "Meaning": "Offering / salutation / prayer"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Ardapataka",
+    "Meaning": "Half flag"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Ardhachandra",
+    "Meaning": "Half moon"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Avahitha",
+    "Meaning": "Holding something / modesty"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Bherunda",
+    "Meaning": "Two-headed mythical bird"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Bhramara",
+    "Meaning": "Bee"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Chakra",
+    "Meaning": "Wheel / discus"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Chandrakala",
+    "Meaning": "Moon\u2019s digit / crescent"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Chatura",
+    "Meaning": "Cleverness / little quantity"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Dola",
+    "Meaning": "Rest position of hands at side"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Garuda",
+    "Meaning": "Eagle / vehicle of Lord Vishnu"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Hamsapaksha",
+    "Meaning": "Swan\u2019s wing"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Hamsasya",
+    "Meaning": "Swan\u2019s beak"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Kangoola",
+    "Meaning": "Fruit / ball shape"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Kapittha",
+    "Meaning": "Holding flowers / Lakshmi & Saraswati worship"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Kapota",
+    "Meaning": "Dove / polite conversation"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Karkata",
+    "Meaning": "Crab / stretching"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Kartari Swastika",
+    "Meaning": "Crossed scissors"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Kartharimukha",
+    "Meaning": "Scissor shape / separation"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Katakaa Vardhana",
+    "Meaning": "Group together / increase"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Katakamukha",
+    "Meaning": "Bracelet / plucking flowers"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Katva",
+    "Meaning": "Cross / sticks"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Keelaka",
+    "Meaning": "Friendship / secrecy"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Koorma",
+    "Meaning": "Tortoise"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Matsya",
+    "Meaning": "Fish"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Mayoora",
+    "Meaning": "Peacock"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Mrigashirsha",
+    "Meaning": "Deer head"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Mukula",
+    "Meaning": "Bud of flower"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Mushti",
+    "Meaning": "Fist"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Naagabandha",
+    "Meaning": "Coiled snakes"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Padmakosha",
+    "Meaning": "Lotus bud"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Pasha",
+    "Meaning": "Bond / rope"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Pathaka",
+    "Meaning": "Flag / stop"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Pushpaputa",
+    "Meaning": "Holding flowers"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Samputa",
+    "Meaning": "Closed container"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Sarpashirsha",
+    "Meaning": "Snake head"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Shakata",
+    "Meaning": "Demon face"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Shankha",
+    "Meaning": "Conch"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Shikara",
+    "Meaning": "Peak / bow /"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Shivalinga",
+    "Meaning": "Linga of Shiva"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Shukatundaka",
+    "Meaning": "Parrot beak"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Simhamukha",
+    "Meaning": "Lion face"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Suchi",
+    "Meaning": "Pointing finger"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Swastika",
+    "Meaning": "Auspicious sign"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Tamrachuda",
+    "Meaning": "Cock\u2019s head"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Tripathaka",
+    "Meaning": "Three parts of a flag"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Trishula",
+    "Meaning": "Trident"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Utsanga",
+    "Meaning": "Embrace / protection"
+  },
+  {
+    "Dance": "Bharatanatyam",
+    "Mudra": "Varaha",
+    "Meaning": "Boar incarnation of Vishnu"
+  },
+  {
+    "Dance": "Sattriya",
+    "Mudra": "Bardhaman",
+    "Meaning": "Gesture showing growing, increasing, flourishing"
+  },
+  {
+    "Dance": "Sattriya",
+    "Mudra": "Dol",
+    "Meaning": "Swinging movement / gentle sway"
+  },
+  {
+    "Dance": "Sattriya",
+    "Mudra": "Gajadanta",
+    "Meaning": "Elephant\u2019s tusk"
+  },
+  {
+    "Dance": "Sattriya",
+    "Mudra": "Kaput",
+    "Meaning": "Small cup-shaped gesture / joined hollow palms"
+  },
+  {
+    "Dance": "Sattriya",
+    "Mudra": "Karkat",
+    "Meaning": "Crab / interlocked fingers showing claws"
+  },
+  {
+    "Dance": "Sattriya",
+    "Mudra": "Makar 1",
+    "Meaning": "Crocodile (first variation)"
+  },
+  {
+    "Dance": "Sattriya",
+    "Mudra": "Makar 2",
+    "Meaning": "Crocodile (second variation) with a different hand shape"
+  },
+  {
+    "Dance": "Sattriya",
+    "Mudra": "Samput",
+    "Meaning": "Closing a container / sealing or hiding something"
+  }
+]
