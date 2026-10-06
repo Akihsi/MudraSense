@@ -9,7 +9,6 @@
 * Run a local web app with simple UI pages for:
   * Detection
   * Library browsing
-  * Leaderboard
   * About
 
 * Predict mudras from:
@@ -32,7 +31,6 @@ mudrasense
 ├─ README.md
 ├─ app.py
 ├─ data
-│  ├─ leaderboard.json
 │  ├─ mudra_library.json
 │  └─ mudra_library.xlsx
 ├─ model.py
@@ -49,7 +47,6 @@ mudrasense
 │  │  └─ logo.png
 │  └─ js
 │     ├─ detection.js
-│     ├─ leaderboard.js
 │     ├─ library.js
 │     └─ nav.js
 └─ templates
@@ -57,7 +54,6 @@ mudrasense
    ├─ base.html
    ├─ detection.html
    ├─ jitsi.html
-   ├─ leaderboard.html
    └─ library.html
 ```
 
@@ -227,7 +223,6 @@ Predict mudras from an uploaded video.
 | ------------------- | ----------------------------------------------- |
 | `/` or `/detection` | Main detection UI (live camera / image uploads) |
 | `/library`          | View mudra library entries                      |
-| `/leaderboard`      | Leaderboard view (if implemented)               |
 | `/about`            | About page                                      |
 
 ---
@@ -307,7 +302,6 @@ Please include tests for new functionality where practical.
 ## License
 
 No license file is included in this repository.
-Add a `LICENSE` file if you want to make it open-source and choose a license.
 
 ---
 
