@@ -1,6 +1,6 @@
-# MudraSense
+# Kalakriti
 
-**MudraSense** is a Flask-based web application and API for recognizing classical Indian hand gestures (mudras) from images, video, or live camera frames using **Ultralytics YOLO models**. The project provides a small web UI, endpoints for image/video/live-frame prediction, and a mudra library (Excel/JSON) used by the UI.
+**Kalakriti** is a Flask-based web application and API for recognizing classical Indian hand gestures (mudras) from images, video, or live camera frames using **Ultralytics YOLO models**. The project provides a small web UI, endpoints for image/video/live-frame prediction, and a mudra library (Excel/JSON) used by the UI.
 
 ---
 
@@ -9,7 +9,6 @@
 * Run a local web app with simple UI pages for:
   * Detection
   * Library browsing
-  * Leaderboard
   * About
 
 * Predict mudras from:
@@ -28,11 +27,10 @@
 ## Repository Structure
 
 ```text
-mudrasense
+Kalakriti
 ├─ README.md
 ├─ app.py
 ├─ data
-│  ├─ leaderboard.json
 │  ├─ mudra_library.json
 │  └─ mudra_library.xlsx
 ├─ model.py
@@ -49,7 +47,6 @@ mudrasense
 │  │  └─ logo.png
 │  └─ js
 │     ├─ detection.js
-│     ├─ leaderboard.js
 │     ├─ library.js
 │     └─ nav.js
 └─ templates
@@ -57,23 +54,22 @@ mudrasense
    ├─ base.html
    ├─ detection.html
    ├─ jitsi.html
-   ├─ leaderboard.html
    └─ library.html
 ```
 
 ### Important Directories & Files
 
-* [`app.py`](/mudrasense/app.py) — Flask application and API endpoints.
-* [`model.py`](/mudrasense/model.py) — Thin wrapper around Ultralytics YOLO for loading models and predicting.
-* [`data/`](/mudrasense/data) — Mudra library files (XLSX / JSON) and other data assets.
-* [`models/`](/mudrasense/models) — Place trained `.pt` model files here. Example keys used in the app:
+* [`app.py`](/Kalakriti/app.py) — Flask application and API endpoints.
+* [`model.py`](/Kalakriti/model.py) — Thin wrapper around Ultralytics YOLO for loading models and predicting.
+* [`data/`](/Kalakriti/data) — Mudra library files (XLSX / JSON) and other data assets.
+* [`models/`](/Kalakriti/models) — Place trained `.pt` model files here. Example keys used in the app:
   * `Bharatnatyam.pt`
   * `Kathak.pt`
   * `kuchipudi.pt`
   * `Satriya.pt`
-* [`templates/`](/mudrasense/templates) — HTML templates used by the web UI.
-* [`static/`](/mudrasense/static) — JS/CSS static assets.
-* [`uploads/`](/mudrasense/uploads) — Temporary uploads (created at runtime).
+* [`templates/`](/Kalakriti/templates) — HTML templates used by the web UI.
+* [`static/`](/Kalakriti/static) — JS/CSS static assets.
+* [`uploads/`](/Kalakriti/uploads) — Temporary uploads (created at runtime).
 * [`requirement.txt`](/requirement.txt) — Python dependencies.
 
 ---
@@ -83,7 +79,7 @@ mudrasense
 * **Python 3.8+**
   Recommend **Python 3.10+**.
 * A **GPU-equipped machine** is recommended if using large YOLO models, but CPU-only works for small/experimental models.
-* The following Python packages are required and listed in [`requirement.txt`](/mudrasense/requirement.txt):
+* The following Python packages are required and listed in [`requirement.txt`](/Kalakriti/requirement.txt):
   * Flask
   * flask-cors
   * Pillow
@@ -102,7 +98,7 @@ mudrasense
 ### 1. Clone the repository and change to the project directory
 
 ```bash
-cd /path/to/mudrasense
+cd /path/to/Kalakriti
 ```
 
 ### 2. (Optional) Create and activate a virtual environment
@@ -129,7 +125,7 @@ pip install -r requirement.txt
 
 ### 4. Add your trained YOLO model files
 
-Add your trained YOLO model files to [`models/`](/mudrasense/models).
+Add your trained YOLO model files to [`models/`](/Kalakriti/models).
 
 The default names referenced in the app are:
 * `Bharatnatyam.pt`
@@ -160,7 +156,7 @@ The Flask development server listens by default on:
 127.0.0.1:5001
 ```
 
-See [`app.py`](/mudrasense/app.py) for configuration details.
+See [`app.py`](/Kalakriti/app.py) for configuration details.
 
 ---
 
@@ -227,7 +223,6 @@ Predict mudras from an uploaded video.
 | ------------------- | ----------------------------------------------- |
 | `/` or `/detection` | Main detection UI (live camera / image uploads) |
 | `/library`          | View mudra library entries                      |
-| `/leaderboard`      | Leaderboard view (if implemented)               |
 | `/about`            | About page                                      |
 
 ---
@@ -272,7 +267,7 @@ For CPU-only usage, install the CPU builds of `torch` or let pip resolve a CPU w
 
 ### Model Wrapper
 
-[`model.py`](/mudrasense/model.py) provides a small API around YOLO.
+[`model.py`](/Kalakriti/model.py) provides a small API around YOLO.
 
 ```text
 predict_image(img)
@@ -307,7 +302,6 @@ Please include tests for new functionality where practical.
 ## License
 
 No license file is included in this repository.
-Add a `LICENSE` file if you want to make it open-source and choose a license.
 
 ---
 
