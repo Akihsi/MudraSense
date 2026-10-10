@@ -1,587 +1,704 @@
 [
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Aral",
-    "Meaning": "Gesture of drinking or pouring nectar"
+    "Meaning": "Gesture of drinking or pouring nectar",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_04082023075920.jpg"
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Ardhachandra",
-    "Meaning": "Half moon"
+    "Meaning": "Half moon",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_03082023120854.jpg"
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Ardhapataka",
-    "Meaning": "Half flag"
+    "Meaning": "Half flag",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Bhramara",
-    "Meaning": "Bee"
+    "Meaning": "Bee",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_20092023120544.jpg"
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Chandrakala",
-    "Meaning": "Crescent moon"
+    "Meaning": "Crescent moon",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_13092023114520.jpg"
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Chatur",
-    "Meaning": "Cleverness / small quantity"
+    "Meaning": "Cleverness / small quantity",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Hamsapaksha",
-    "Meaning": "Swan\u2019s wing"
+    "Meaning": "Swan’s wing",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Hamsasya / Hansaasya",
-    "Meaning": "Swan\u2019s beak"
+    "Meaning": "Swan’s beak",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Kangul / Kangoola",
-    "Meaning": "Fruit / round object"
+    "Meaning": "Fruit / round object",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Kapittha / Kapitth",
-    "Meaning": "Holding flowers in worship"
+    "Meaning": "Holding flowers in worship",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Kartari Mukha / Kartarimukh",
-    "Meaning": "Scissor gesture / separation"
+    "Meaning": "Scissor gesture / separation",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Katak",
-    "Meaning": "Bangle / ornament"
+    "Meaning": "Bangle / ornament",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Mayur / Mayura",
-    "Meaning": "Peacock"
+    "Meaning": "Peacock",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Mrighasheesh / Mrigashirsha",
-    "Meaning": "Deer head"
+    "Meaning": "Deer head",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Mukula / Mukul",
-    "Meaning": "Bud of a flower"
+    "Meaning": "Bud of a flower",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Mushti",
-    "Meaning": "Fist"
+    "Meaning": "Fist",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Padmakosh / Padamkosh",
-    "Meaning": "Lotus bud"
+    "Meaning": "Lotus bud",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Pataka",
-    "Meaning": "Flag / stop"
+    "Meaning": "Flag / stop",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_02082023103416.jpg"
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Sarpashirsha / Sarpsheesh",
-    "Meaning": "Snake\u2019s head"
+    "Meaning": "Snake’s head",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Shikhara / Shikhar",
-    "Meaning": "Peak / pinnacle / bow & arrow"
+    "Meaning": "Peak / pinnacle / bow & arrow",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Shukatunda / Shuktund",
-    "Meaning": "Parrot\u2019s beak"
+    "Meaning": "Parrot’s beak",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Simhamukha / Sinhamukh",
-    "Meaning": "Lion\u2019s face"
+    "Meaning": "Lion’s face",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Suchi / Soochi",
-    "Meaning": "Pointing finger"
+    "Meaning": "Pointing finger",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Tamrachuda / Tamrachud",
-    "Meaning": "Cock\u2019s head"
+    "Meaning": "Cock’s head",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Tripataka / Tripathaka",
-    "Meaning": "Three\u2013part flag"
+    "Meaning": "Three–part flag",
+    "Image": ""
   },
   {
-    "Dance": "kathak",
+    "Dance": "Kathak",
     "Mudra": "Trishula / Trishool",
-    "Meaning": "Trident"
+    "Meaning": "Trident",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Alapadma",
-    "Meaning": "Fully bloomed lotus"
+    "Meaning": "Fully bloomed lotus",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_20092023113540.jpg"
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Arala",
-    "Meaning": "Curved hand / drinking gesture"
+    "Meaning": "Curved hand / drinking gesture",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Ardhachandra",
-    "Meaning": "Half-moon"
+    "Meaning": "Half-moon",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Ardhapataka",
-    "Meaning": "Half-flag"
+    "Meaning": "Half-flag",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Bhramara",
-    "Meaning": "Bee"
+    "Meaning": "Bee",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Chandrakala",
-    "Meaning": "Crescent moon tip / one-digit moon"
+    "Meaning": "Crescent moon tip / one-digit moon",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Chatura",
-    "Meaning": "Cleverness / small object"
+    "Meaning": "Cleverness / small object",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Hamsapaksha",
-    "Meaning": "Swan\u2019s wing"
+    "Meaning": "Swan’s wing",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Hamsasya",
-    "Meaning": "Swan\u2019s beak"
+    "Meaning": "Swan’s beak",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Kangula",
-    "Meaning": "Small bell / fruit stalk"
+    "Meaning": "Small bell / fruit stalk",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Kapittha",
-    "Meaning": "Holding flowers or offering / Lakshmi-Saraswati representation"
+    "Meaning": "Holding flowers or offering / Lakshmi-Saraswati representation",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Kartarimukha",
-    "Meaning": "Scissors / separation"
+    "Meaning": "Scissors / separation",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Katakamukha",
-    "Meaning": "Three-part bracelet / holding a garland"
+    "Meaning": "Three-part bracelet / holding a garland",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Mayura",
-    "Meaning": "Peacock"
+    "Meaning": "Peacock",
+    "Image": "https://png.pngtree.com/png-vector/20241011/ourlarge/pngtree-mayura-hasta-of-indian-dance-bharata-natyam-kuchipudi-odissi-adornment-png-image_14052936.png"
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Mrigashirsha",
-    "Meaning": "Deer\u2019s head"
+    "Meaning": "Deer’s head",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Mukula",
-    "Meaning": "Bud of a flower"
+    "Meaning": "Bud of a flower",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Mushti",
-    "Meaning": "Fist"
+    "Meaning": "Fist",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Padmakosha",
-    "Meaning": "Lotus bud / lotus cup"
+    "Meaning": "Lotus bud / lotus cup",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Pataka",
-    "Meaning": "Flag / stopping gesture"
+    "Meaning": "Flag / stopping gesture",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_02082023103416.jpg"
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Samdamsha",
-    "Meaning": "Grasping / pinching repeatedly"
+    "Meaning": "Grasping / pinching repeatedly",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Sarpashirsha",
-    "Meaning": "Serpent\u2019s hood"
+    "Meaning": "Serpent’s hood",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Shikhara",
-    "Meaning": "Peak / weapon / holding something"
+    "Meaning": "Peak / weapon / holding something",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Shukatunda",
-    "Meaning": "Parrot\u2019s beak"
+    "Meaning": "Parrot’s beak",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Simhamukha",
-    "Meaning": "Lion\u2019s face"
+    "Meaning": "Lion’s face",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Suchi",
-    "Meaning": "Pointing finger"
+    "Meaning": "Pointing finger",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Tamrachuda",
-    "Meaning": "Cock\u2019s crest"
+    "Meaning": "Cock’s crest",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Tripataka",
-    "Meaning": "Three-part flag"
+    "Meaning": "Three-part flag",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Trishula",
-    "Meaning": "Trident"
+    "Meaning": "Trident",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Bangle",
-    "Meaning": "Circular ornament worn on wrist"
+    "Meaning": "Circular ornament worn on wrist",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Hand",
-    "Meaning": "Palm or human hand used for gestures"
+    "Meaning": "Palm or human hand used for gestures",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Lady",
-    "Meaning": "Female figure"
+    "Meaning": "Female figure",
+    "Image": ""
   },
   {
     "Dance": "Kuchipudi",
     "Mudra": "Text",
-    "Meaning": "Written or printed words"
+    "Meaning": "Written or printed words",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Aarala",
-    "Meaning": "Gesture of drinking or pouring nectar"
+    "Meaning": "Gesture of drinking or pouring nectar",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_04082023075920.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Alapadma",
-    "Meaning": "Fully bloomed lotus flower"
+    "Meaning": "Fully bloomed lotus flower",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_20092023091055.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Anjali",
-    "Meaning": "Offering / salutation / prayer"
+    "Meaning": "Offering / salutation / prayer",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Ardapataka",
-    "Meaning": "Half flag"
+    "Meaning": "Half flag",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_03082023084857.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Ardhachandra",
-    "Meaning": "Half moon"
+    "Meaning": "Half moon",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_03082023120854.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Avahitha",
-    "Meaning": "Holding something / modesty"
+    "Meaning": "Holding something / modesty",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Bherunda",
-    "Meaning": "Two-headed mythical bird"
+    "Meaning": "Two-headed mythical bird",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Bhramara",
-    "Meaning": "Bee"
+    "Meaning": "Bee",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_20092023120544.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Chakra",
-    "Meaning": "Wheel / discus"
+    "Meaning": "Wheel / discus",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Chandrakala",
-    "Meaning": "Moon\u2019s digit / crescent"
+    "Meaning": "Moon’s digit / crescent",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_13092023114520.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Chatura",
-    "Meaning": "Cleverness / little quantity"
+    "Meaning": "Cleverness / little quantity",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_20092023115240.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Dola",
-    "Meaning": "Rest position of hands at side"
+    "Meaning": "Rest position of hands at side",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Garuda",
-    "Meaning": "Eagle / vehicle of Lord Vishnu"
+    "Meaning": "Eagle / vehicle of Lord Vishnu",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Hamsapaksha",
-    "Meaning": "Swan\u2019s wing"
+    "Meaning": "Swan’s wing",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_21092023072453.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Hamsasya",
-    "Meaning": "Swan\u2019s beak"
+    "Meaning": "Swan’s beak",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_20092023121839.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Kangoola",
-    "Meaning": "Fruit / ball shape"
+    "Meaning": "Fruit / ball shape",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_20092023072105.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Kapittha",
-    "Meaning": "Holding flowers / Lakshmi & Saraswati worship"
+    "Meaning": "Holding flowers / Lakshmi & Saraswati worship",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_05082023121140.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Kapota",
-    "Meaning": "Dove / polite conversation"
+    "Meaning": "Dove / polite conversation",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Karkata",
-    "Meaning": "Crab / stretching"
+    "Meaning": "Crab / stretching",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Kartari Swastika",
-    "Meaning": "Crossed scissors"
+    "Meaning": "Crossed scissors",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Kartharimukha",
-    "Meaning": "Scissor shape / separation"
+    "Meaning": "Scissor shape / separation",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_03082023093643.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Katakaa Vardhana",
-    "Meaning": "Group together / increase"
+    "Meaning": "Group together / increase",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Katakamukha",
-    "Meaning": "Bracelet / plucking flowers"
+    "Meaning": "Bracelet / plucking flowers",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_04092023093514.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Katva",
-    "Meaning": "Cross / sticks"
+    "Meaning": "Cross / sticks",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Keelaka",
-    "Meaning": "Friendship / secrecy"
+    "Meaning": "Friendship / secrecy",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Koorma",
-    "Meaning": "Tortoise"
+    "Meaning": "Tortoise",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Matsya",
-    "Meaning": "Fish"
+    "Meaning": "Fish",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Mayoora",
-    "Meaning": "Peacock"
+    "Meaning": "Peacock",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_03082023095814.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Mrigashirsha",
-    "Meaning": "Deer head"
+    "Meaning": "Deer head",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_19092023122107.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Mukula",
-    "Meaning": "Bud of flower"
+    "Meaning": "Bud of flower",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_21092023093108.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Mushti",
-    "Meaning": "Fist"
+    "Meaning": "Fist",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_04082023095311.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Naagabandha",
-    "Meaning": "Coiled snakes"
+    "Meaning": "Coiled snakes",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Padmakosha",
-    "Meaning": "Lotus bud"
+    "Meaning": "Lotus bud",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_19092023111101.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Pasha",
-    "Meaning": "Bond / rope"
+    "Meaning": "Bond / rope",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Pathaka",
-    "Meaning": "Flag / stop"
+    "Meaning": "Flag / stop",
+    "Image": "https://www.natyasutraonline.com/picturegallery/large/112_02082023103416.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Pushpaputa",
-    "Meaning": "Holding flowers"
+    "Meaning": "Holding flowers",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Samputa",
-    "Meaning": "Closed container"
+    "Meaning": "Closed container",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Sarpashirsha",
-    "Meaning": "Snake head"
+    "Meaning": "Snake head",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_19092023113438.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Shakata",
-    "Meaning": "Demon face"
+    "Meaning": "Demon face",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Shankha",
-    "Meaning": "Conch"
+    "Meaning": "Conch",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Shikara",
-    "Meaning": "Peak / bow /"
+    "Meaning": "Peak / bow /",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_04082023100255.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Shivalinga",
-    "Meaning": "Linga of Shiva"
+    "Meaning": "Linga of Shiva",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Shukatundaka",
-    "Meaning": "Parrot beak"
+    "Meaning": "Parrot beak",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_04082023093548.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Simhamukha",
-    "Meaning": "Lion face"
+    "Meaning": "Lion face",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_20092023070747.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Suchi",
-    "Meaning": "Pointing finger"
+    "Meaning": "Pointing finger",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_13092023072534.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Swastika",
-    "Meaning": "Auspicious sign"
+    "Meaning": "Auspicious sign",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Tamrachuda",
-    "Meaning": "Cock\u2019s head"
+    "Meaning": "Cock’s head",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_21092023095945.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Tripathaka",
-    "Meaning": "Three parts of a flag"
+    "Meaning": "Three parts of a flag",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_02082023110248.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Trishula",
-    "Meaning": "Trident"
+    "Meaning": "Trident",
+    "Image": "https://www.natyasutraonline.com/picturegallery/thumb/112_21092023114356.jpg"
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Utsanga",
-    "Meaning": "Embrace / protection"
+    "Meaning": "Embrace / protection",
+    "Image": ""
   },
   {
     "Dance": "Bharatanatyam",
     "Mudra": "Varaha",
-    "Meaning": "Boar incarnation of Vishnu"
+    "Meaning": "Boar incarnation of Vishnu",
+    "Image": ""
   },
   {
     "Dance": "Sattriya",
     "Mudra": "Bardhaman",
-    "Meaning": "Gesture showing growing, increasing, flourishing"
+    "Meaning": "Gesture showing growing, increasing, flourishing",
+    "Image": ""
   },
   {
     "Dance": "Sattriya",
     "Mudra": "Dol",
-    "Meaning": "Swinging movement / gentle sway"
+    "Meaning": "Swinging movement / gentle sway",
+    "Image": ""
   },
   {
     "Dance": "Sattriya",
     "Mudra": "Gajadanta",
-    "Meaning": "Elephant\u2019s tusk"
+    "Meaning": "Elephant’s tusk",
+    "Image": ""
   },
   {
     "Dance": "Sattriya",
     "Mudra": "Kaput",
-    "Meaning": "Small cup-shaped gesture / joined hollow palms"
+    "Meaning": "Small cup-shaped gesture / joined hollow palms",
+    "Image": ""
   },
   {
     "Dance": "Sattriya",
     "Mudra": "Karkat",
-    "Meaning": "Crab / interlocked fingers showing claws"
+    "Meaning": "Crab / interlocked fingers showing claws",
+    "Image": ""
   },
   {
     "Dance": "Sattriya",
     "Mudra": "Makar 1",
-    "Meaning": "Crocodile (first variation)"
+    "Meaning": "Crocodile (first variation)",
+    "Image": ""
   },
   {
     "Dance": "Sattriya",
     "Mudra": "Makar 2",
-    "Meaning": "Crocodile (second variation) with a different hand shape"
+    "Meaning": "Crocodile (second variation) with a different hand shape",
+    "Image": ""
   },
   {
     "Dance": "Sattriya",
     "Mudra": "Samput",
-    "Meaning": "Closing a container / sealing or hiding something"
+    "Meaning": "Closing a container / sealing or hiding something",
+    "Image": ""
   }
 ]
