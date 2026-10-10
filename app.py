@@ -1,103 +1,192 @@
-from flask import Flask, render_template, request, jsonify, send_from_directory
-from flask_cors import CORS
-import os
 import base64
-from io import BytesIO
-from PIL import Image
-import numpy as np
-import cv2
-from model import MudraModel
-import pandas as pd
 import json
+import os
+import tempfile
+from io import BytesIO
 
-app = Flask(__name__)
-CORS(app)
+import cv2
+import numpy as np
+import pandas as pd
+from flask import Flask, jsonify, redirect, render_template, request, url_for
+from flask_cors import CORS
+from PIL import Image
+from werkzeug.utils import secure_filename
 
+from model import MudraModel
+
+# ---------------- CONFIG ----------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_DIR = os.path.join(BASE_DIR, 'models')
-DATA_DIR = os.path.join(BASE_DIR, 'data')
-UPLOAD_DIR = os.path.join(BASE_DIR, 'uploads')
+MODEL_DIR = os.path.join(BASE_DIR, "models")
+DATA_DIR = os.path.join(BASE_DIR, "data")
+UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-MODEL_MAP = {
-    'Bharatnatyam': os.path.join(MODEL_DIR, 'Bharatnatyam.pt'),
-    'Kathak': os.path.join(MODEL_DIR, 'Kathak.pt'),
-    'kuchipudi': os.path.join(MODEL_DIR, 'kuchipudi.pt'),
-    'Satriya': os.path.join(MODEL_DIR, 'Satriya.pt'),
+# Detections below this confidence (0-1) are discarded. Tune it from the
+# precision-recall curve of your validation run; override with MUDRA_CONF.
+CONF_THRESHOLD = float(os.environ.get("MUDRA_CONF", "0.25"))
+
+MAX_UPLOAD_MB = 200
+ALLOWED_VIDEO_EXT = {".mp4", ".mov", ".avi", ".mkv", ".webm", ".m4v"}
+MAX_VIDEO_SAMPLES = 300      # at ~1 sampled frame per second
+PREDICT_MAX_SIDE = 720       # longest side sent to the model (aspect ratio kept)
+THUMB_MAX_SIDE = 240         # longest side of thumbnails returned for video
+
+app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
+# The pages are served by this app, so only local origins need API access.
+CORS(app, resources={r"/api/*": {"origins": [r"http://127\.0\.0\.1:\d+", r"http://localhost:\d+"]}})
+
+# ---------------- MODELS ----------------
+# Canonical key -> weights file.
+MODEL_FILES = {
+    "Bharatnatyam": "Bharatnatyam.pt",
+    "Kathak": "Kathak.pt",
+    "kuchipudi": "kuchipudi.pt",
+    "Satriya": "Satriya.pt",
 }
-# Helper to match lowercased incoming names to exact MODEL_MAP keys
-DANCE_KEY_MAP = {
-    'bharatanatyam': 'Bharatnatyam',
-    'bharatnatyam': 'Bharatnatyam',
-    'kathak': 'Kathak',
-    'kuchipudi': 'kuchipudi',
-    'satriya': 'Satriya',
-    'sattriya': 'Satriya'
+# Accepted spellings (lower-case) -> canonical key.
+DANCE_ALIASES = {
+    "bharatanatyam": "Bharatnatyam",
+    "bharatnatyam": "Bharatnatyam",
+    "kathak": "Kathak",
+    "kuchipudi": "kuchipudi",
+    "satriya": "Satriya",
+    "sattriya": "Satriya",
 }
 
-def get_model(dance_name):
-    if not dance_name:
-        return None
-    # Map to canonical key or fallback to raw string
-    key = DANCE_KEY_MAP.get(str(dance_name).strip().lower(), dance_name)
-    return models.get(key)
 
-models = {}
-for key, path in MODEL_MAP.items():
+def load_models():
+    loaded = {}
+    for key, filename in MODEL_FILES.items():
+        path = os.path.join(MODEL_DIR, filename)
+        if not os.path.exists(path):
+            print(f"Missing model file for {key}: {path}")
+            continue
+        try:
+            loaded[key] = MudraModel(path)
+            print("Loaded model:", key)
+        except Exception as exc:  # keep the app up, but say why this model failed
+            print(f"Failed to load model {key}: {exc!r}")
+    return loaded
+
+
+models = load_models()
+
+
+def resolve_model(dance):
+    """Return (model, None) or (None, error_response)."""
+    key = DANCE_ALIASES.get(str(dance).strip().lower())
+    if key is None:
+        return None, error(f"unknown dance form '{dance}'", 400)
+    model = models.get(key)
+    if model is None:
+        return None, error(f"model for '{dance}' is not loaded on the server", 503)
+    return model, None
+
+
+# ---------------- ARCHIVE (mudra library) ----------------
+ARCHIVE_XLSX_PATH = os.path.join(DATA_DIR, "mudra_library.xlsx")
+ARCHIVE_JSON_PATH = os.path.join(DATA_DIR, "mudra_library.json")
+
+# Spellings found in the data -> display name used by the archive page.
+ARCHIVE_DANCE_NAMES = {
+    "bharatanatyam": "Bharatanatyam",
+    "bharatnatyam": "Bharatanatyam",
+    "kathak": "Kathak",
+    "kuchipudi": "Kuchipudi",
+    "satriya": "Sattriya",
+    "sattriya": "Sattriya",
+}
+
+
+def read_archive_excel():
+    """Read the Excel file into a list of {Dance, Mudra, Meaning[, Image]} rows."""
+    if not os.path.exists(ARCHIVE_XLSX_PATH):
+        print("Archive Excel file not found:", ARCHIVE_XLSX_PATH)
+        return []
     try:
-        models[key] = MudraModel(path)
-        print("Loaded model:", key)
-    except:
-        models[key] = None
-        print("Missing:", key)
-
-# ---------------- LIBRARY ----------------
-LIB_JSON_PATH = os.path.join(DATA_DIR, 'mudra_library.json')
-LIB_XLSX_PATH = os.path.join(DATA_DIR, 'mudra_library.xlsx')
-
-def load_library():
-    if not os.path.exists(LIB_XLSX_PATH):
-        print("❌ Excel file missing:", LIB_XLSX_PATH)
+        df = pd.read_excel(ARCHIVE_XLSX_PATH).fillna("")
+    except Exception as exc:
+        print("Could not read archive Excel file:", exc)
         return []
 
-    try:
-        df = pd.read_excel(LIB_XLSX_PATH)
-
-        # Clean column names
-        df.columns = df.columns.str.strip().str.title()
-
-        print("Loaded columns:", df.columns)
-
-        required = {"Dance", "Mudra", "Meaning"}
-        if not required.issubset(df.columns):
-            print("❌ Missing required columns:", df.columns)
-            return []
-
-        return df.to_dict(orient="records")
-
-    except Exception as e:
-        print("❌ Error loading Excel:", e)
+    df.columns = df.columns.str.strip().str.title()
+    missing = {"Dance", "Mudra", "Meaning"} - set(df.columns)
+    if missing:
+        print("Archive Excel file is missing columns:", sorted(missing))
         return []
 
-
-lib = load_library()
-with open(LIB_JSON_PATH, "w") as f:
-    json.dump(lib, f, indent=2)
-
-if not os.path.exists(LIB_JSON_PATH):
-    with open(LIB_JSON_PATH, "w") as f:
-        json.dump(load_library(), f, indent=2)
-
-with open(LIB_JSON_PATH) as f:
-    mudra_library = json.load(f)
+    keep = [c for c in ("Dance", "Mudra", "Meaning", "Image") if c in df.columns]
+    rows = []
+    for rec in df[keep].to_dict(orient="records"):
+        rec = {k: str(v).strip() for k, v in rec.items()}
+        if not rec["Mudra"]:
+            continue
+        rec["Dance"] = ARCHIVE_DANCE_NAMES.get(rec["Dance"].lower(), rec["Dance"])
+        rows.append(rec)
+    return rows
 
 
-def resize(img):
+def load_archive():
+    """Load the archive from Excel and refresh the JSON copy.
+
+    The JSON is only rewritten when the Excel file produced rows, so a missing or
+    broken Excel file can never erase the last good JSON.
+    """
+    rows = read_archive_excel()
+    if rows:
+        with open(ARCHIVE_JSON_PATH, "w", encoding="utf-8") as f:
+            json.dump(rows, f, indent=2, ensure_ascii=False)
+        return rows
+
+    if os.path.exists(ARCHIVE_JSON_PATH):
+        print("Using the existing", ARCHIVE_JSON_PATH)
+        with open(ARCHIVE_JSON_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    return []
+
+
+archive = load_archive()
+
+
+# ---------------- HELPERS ----------------
+def error(message, status):
+    return jsonify({"error": message}), status
+
+
+def decode_data_url(data_url):
+    """Turn a 'data:image/...;base64,XXXX' string into a BGR OpenCV image."""
+    _, encoded = data_url.split(",", 1)
+    img = Image.open(BytesIO(base64.b64decode(encoded))).convert("RGB")
+    return cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
+
+
+def limit_side(img, max_side):
+    """Shrink so the longest side is at most max_side, keeping the aspect ratio."""
     h, w = img.shape[:2]
-    if max(h, w) > 720:
-        scale = 720 / max(h, w)
-        img = cv2.resize(img, (int(w * scale), int(h * scale)))
-    return img
+    if max(h, w) <= max_side:
+        return img
+    scale = max_side / max(h, w)
+    return cv2.resize(img, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_AREA)
+
+
+def predict_from_json(field):
+    """Shared handler for /api/image and /api/live (JSON body with `dance` and `field`)."""
+    data = request.get_json(silent=True) or {}
+    dance, payload = data.get("dance"), data.get(field)
+    if not dance or not payload:
+        return error(f"'dance' and '{field}' are required", 400)
+
+    model, err = resolve_model(dance)
+    if err:
+        return err
+
+    try:
+        img = decode_data_url(payload)
+    except Exception:
+        return error(f"'{field}' is not a valid base64 image", 400)
+
+    return jsonify(model.predict_image(img, conf=CONF_THRESHOLD))
 
 
 # ---------------- PAGES ----------------
@@ -106,147 +195,109 @@ def resize(img):
 def detect_page():
     return render_template("detection.html")
 
-@app.route("/library")
-def library_page():
-    return render_template("library.html")
 
-@app.route("/leaderboard")
-def leaderboard_page():
-    return render_template("leaderboard.html")
+@app.route("/archive")
+def archive_page():
+    return render_template("archive.html")
+
+
+@app.route("/library")
+def library_redirect():
+    # Older name for the archive page; keep old links working.
+    return redirect(url_for("archive_page"))
+
 
 @app.route("/jitsi")
 def jitsi_page():
     return render_template("jitsi.html")
+
 
 @app.route("/about")
 def about_page():
     return render_template("about.html")
 
 
-# ---------------- API: LIVE CAMERA ----------------
+# ---------------- API ----------------
+@app.route("/api/archive")
+def archive_api():
+    return jsonify(archive)
+
+
 @app.route("/api/live", methods=["POST"])
 def live_camera_predict():
-    data = request.get_json() or {}
-    frame_b64 = data.get("frame")
-    dance = data.get("dance")
-
-    if not frame_b64 or not dance:
-        return jsonify([])
-
-    model = get_model(dance)
-    if model is None:
-        print(f"❌ Model missing for incoming request key: '{dance}'")
-        return jsonify([])
-
-    try:
-        header, encoded = frame_b64.split(",", 1)
-        img = Image.open(BytesIO(base64.b64decode(encoded))).convert("RGB")
-        img_np = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
-
-        result = model.predict_image(img_np)
-        return jsonify(result)
-    except Exception as e:
-        print("❌ Error processing live frame:", e)
-        return jsonify([])
+    return predict_from_json("frame")
 
 
-# ---------------- API: IMAGE ----------------
 @app.route("/api/image", methods=["POST"])
 def image_predict():
-    data = request.get_json() or {}
-    dance = data.get("dance")
-    img_b64 = data.get("image")
-
-    if not img_b64 or not dance:
-        return jsonify([])
-
-    model = get_model(dance)
-    if model is None:
-        print(f"❌ Model missing for incoming request key: '{dance}'")
-        return jsonify([])
-
-    try:
-        header, encoded = img_b64.split(",", 1)
-        img = Image.open(BytesIO(base64.b64decode(encoded))).convert("RGB")
-        img_np = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
-
-        result = model.predict_image(img_np)
-        return jsonify(result)
-    except Exception as e:
-        print("❌ Error processing image upload:", e)
-        return jsonify([])
+    return predict_from_json("image")
 
 
-# ---------------- API: VIDEO ----------------
 @app.route("/api/video", methods=["POST"])
 def video_predict():
     file = request.files.get("file")
     dance = request.form.get("dance")
+    if file is None or not file.filename or not dance:
+        return error("a video file and a dance form are required", 400)
 
-    if file is None or dance is None:
-        return jsonify({"error": "missing video or dance type"}), 400
+    model, err = resolve_model(dance)
+    if err:
+        return err
 
-    model = get_model(dance)
-    if model is None:
-        return jsonify({"error": f"model missing for key '{dance}'"}), 400
+    # Never use the client's filename as a path: pick our own temporary file and
+    # keep only a vetted extension.
+    suffix = os.path.splitext(secure_filename(file.filename))[1].lower()
+    if suffix not in ALLOWED_VIDEO_EXT:
+        return error("unsupported video type; use mp4, mov, avi, mkv, webm or m4v", 400)
 
-    # Save temporary file
-    save_path = os.path.join(UPLOAD_DIR, file.filename)
-    file.save(save_path)
+    fd, save_path = tempfile.mkstemp(suffix=suffix, dir=UPLOAD_DIR)
+    os.close(fd)
+    cap = None
+    try:
+        file.save(save_path)
+        cap = cv2.VideoCapture(save_path)
+        if not cap.isOpened():
+            return error("could not read the video file", 400)
 
-    cap = cv2.VideoCapture(save_path)
-    fps = cap.get(cv2.CAP_PROP_FPS) or 25
+        fps = cap.get(cv2.CAP_PROP_FPS) or 25
+        step = max(1, round(fps))  # about one sampled frame per second
+        results = []
+        frame_no = 0
 
-    stride = max(1, int(fps // 1))   # 1 frame per second
-    frame_no = 0
-    results = []
+        while len(results) < MAX_VIDEO_SAMPLES:
+            if frame_no % step:
+                if not cap.grab():     # skip a frame without decoding it
+                    break
+                frame_no += 1
+                continue
 
-    while True:
-        ret, frame = cap.read()
-        if not ret:
-            break
+            ok, frame = cap.read()
+            if not ok:
+                break
 
-        if frame_no % stride == 0:
-            frame_small = cv2.resize(frame, (320, 320))
-            detections = model.predict_image(frame_small)
-
-            if len(detections):
-                top = detections[0]
-                mudra_name = top["label"]
-                mudra_img_path = f"/mudras/{mudra_name}.jpg"
-            else:
-                top = None
-                mudra_img_path = None
-
-            _, buf = cv2.imencode(".jpg", frame_small)
-            frame_b64 = base64.b64encode(buf).decode("utf-8")
-
+            detections = model.predict_image(limit_side(frame, PREDICT_MAX_SIDE), conf=CONF_THRESHOLD)
+            _, buf = cv2.imencode(".jpg", limit_side(frame, THUMB_MAX_SIDE))
             results.append({
-                "time": frame_no / fps,
-                "frame": "data:image/jpeg;base64," + frame_b64,
-                "mudra": top,
-                "mudra_image": mudra_img_path
+                "time": round(frame_no / fps, 2),
+                "frame": "data:image/jpeg;base64," + base64.b64encode(buf).decode("ascii"),
+                "mudra": detections[0] if detections else None,
             })
+            frame_no += 1
 
-        frame_no += 1
+        return jsonify(results)
+    finally:
+        if cap is not None:
+            cap.release()
+        if os.path.exists(save_path):
+            os.remove(save_path)
 
-    cap.release()
-    os.remove(save_path)
 
-    return jsonify(results)
-
-
-
-# ---------------- STATIC ----------------
-@app.route("/static/<path:path>")
-def static_files(path):
-    return send_from_directory("static", path)
-
-@app.route("/mudras/<path:path>")
-def mudra_files(path):
-    return send_from_directory("mudras", path)
+@app.errorhandler(413)
+def too_large(_):
+    return error(f"upload is larger than {MAX_UPLOAD_MB} MB", 413)
 
 
 # ---------------- RUN ----------------
 if __name__ == "__main__":
-    app.run(host='127.0.0.1', port=5001, debug=True)
+    # Set FLASK_DEBUG=1 for development; the debugger must never be exposed publicly.
+    app.run(host="127.0.0.1", port=5001, debug=os.environ.get("FLASK_DEBUG") == "1")

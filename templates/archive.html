@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Archive Header Section -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold mb-1 d-flex align-items-center gap-2 text-dark">
+                <i class="bi bi-journal-bookmark text-primary"></i> Digital Mudra Archive
+            </h2>
+            <p class="text-secondary mb-0">Explore and search through classical dance gestures, meanings, and visual references.</p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="d-flex gap-2 align-items-center">
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                <input type="text" id="mudraSearchInput" class="form-control border-start-0 ps-0 shadow-none" placeholder="Search mudra or meaning...">
+            </div>
+            <select id="danceFilterSelect" class="form-select w-auto shadow-none">
+                <option value="ALL">All Dances</option>
+                <option value="Kathak">Kathak</option>
+                <option value="Bharatanatyam">Bharatanatyam</option>
+                <option value="Kuchipudi">Kuchipudi</option>
+                <option value="Sattriya">Sattriya</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Mudra Grid (filled by archive.js from /api/archive) -->
+    <div id="archiveGrid" class="mudra-grid"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/archive.js"></script>
+{% endblock %}

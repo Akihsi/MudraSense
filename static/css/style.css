@@ -381,6 +381,15 @@ h1, h2, h3, h4, h5, h6 {
     transition: transform 0.4s ease;
 }
 
+/* Shown when a mudra has no image (or its image fails to load) */
+.mudra-img-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 3.5rem;
+}
+
 .mudra-card:hover .mudra-img {
     transform: scale(1.05);
 }
