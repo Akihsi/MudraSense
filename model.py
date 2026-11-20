@@ -13,6 +13,12 @@ class MudraModel:
         # used by two requests at once.
         self._lock = threading.Lock()
 
+    @property
+    def class_names(self):
+        """The mudra names this model was trained on."""
+        names = self.model.names
+        return list(names.values()) if isinstance(names, dict) else list(names)
+
     def predict_image(self, img, conf=0.25):
         """Return detections for a BGR image, most confident first.
 

@@ -5,13 +5,13 @@
   <!-- Section Title -->
   <div class="header-section text-center mb-5">
     <h1 class="display-5 fw-bold text-gradient">Mudra Detection Studio</h1>
-    <p class="text-muted fs-5">Select a classical dance form and run real-time inference via camera, image, or video stream.</p>
+    <p class="text-body-secondary fs-5">Select a classical dance form and run real-time inference via camera, image, or video stream.</p>
   </div>
 
   <!-- Global Dance Selection Bar -->
 <div class="card selection-card p-3 mb-4">
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-        <label for="danceFormSelect" class="form-label mb-0 fw-bold fs-5 text-dark d-flex align-items-center gap-2">
+        <label for="danceFormSelect" class="form-label mb-0 fw-bold fs-5 d-flex align-items-center gap-2">
             <i class="bi bi-sliders text-primary fs-4"></i> Target Dance Form:
         </label>
         <select id="danceFormSelect" class="form-select custom-select w-auto flex-grow-1 ms-md-3">
@@ -25,7 +25,7 @@
 </div>
 
   <!-- Real-time Live Camera Section -->
-  <div class="card border-0 shadow-lg p-4 mb-5 live-detection-card">
+  <div class="card border-0  p-4 mb-5 live-detection-card">
     <div class="d-flex align-items-center justify-content-between mb-3">
       <h3 class="h4 fw-bold mb-0">
         <i class="bi bi-camera-video-fill me-2 text-danger"></i>Live Camera Stream
@@ -53,11 +53,11 @@
       <div class="col-lg-4">
         <div class="live-readout-card p-4 rounded-3 h-100 d-flex flex-column justify-content-between">
           <div>
-            <h5 class="text-uppercase tracking-wider text-muted fs-7 mb-3">Inference Output</h5>
+            <h5 class="text-uppercase tracking-wider text-body-secondary fs-7 mb-3">Inference Output</h5>
             <div id="liveResults" class="live-result-display text-center py-4">
               <div class="empty-state">
-                <i class="bi bi-cpu fs-1 text-muted d-block mb-2"></i>
-                <span class="text-muted">Start detection to stream predictions</span>
+                <i class="bi bi-cpu fs-1 text-body-secondary d-block mb-2"></i>
+                <span class="text-body-secondary">Start detection to stream predictions</span>
               </div>
             </div>
           </div>
@@ -79,11 +79,11 @@
   <div class="row g-4">
     <!-- Image Detection Card -->
     <div class="col-lg-6">
-      <div class="card border-0 shadow-sm p-4 h-100 upload-card">
+      <div class="card border-0 p-4 h-100 upload-card">
         <h3 class="h4 fw-bold mb-3">
           <i class="bi bi-image-fill me-2 text-primary"></i>Image Analysis
         </h3>
-        <p class="text-muted small mb-4">Upload a snapshot (.png, .jpg, .jpeg) to recognize static mudra poses.</p>
+        <p class="text-body-secondary small mb-4">Upload a snapshot (.png, .jpg, .jpeg) to recognize static mudra poses.</p>
         
         <div class="file-dropzone mb-3 text-center p-4 border border-2 border-dashed rounded-3">
           <i class="bi bi-cloud-arrow-up display-5 text-primary mb-2"></i>
@@ -102,11 +102,11 @@
 
     <!-- Video Detection Card -->
     <div class="col-lg-6">
-      <div class="card border-0 shadow-sm p-4 h-100 upload-card">
+      <div class="card border-0 p-4 h-100 upload-card">
         <h3 class="h4 fw-bold mb-3">
           <i class="bi bi-film me-2 text-success"></i>Video Timeline Analysis
         </h3>
-        <p class="text-muted small mb-4">Upload a performance clip (.mp4, .avi) for frame-by-frame mudra extractions.</p>
+        <p class="text-body-secondary small mb-4">Upload a performance clip (.mp4, .avi) for frame-by-frame mudra extractions.</p>
         
         <div class="file-dropzone mb-3 text-center p-4 border border-2 border-dashed rounded-3">
           <i class="bi bi-file-earmark-play display-5 text-success mb-2"></i>

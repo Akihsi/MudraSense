@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="page-head mb-4">
+    <span class="eyebrow">Model accuracy</span>
+    <h1 class="page-title">Evaluate a model</h1>
+    <p class="page-lead">Run a model on labelled test images and measure how often it is right. This is the real accuracy, unlike the confidence shown on the Detection page, which is only the model's own estimate.</p>
+  </div>
+
+  <!-- Setup -->
+  <div class="card p-4 mb-4">
+    <div class="row g-4 align-items-end">
+      <div class="col-md-4">
+        <label for="evalDance" class="form-label small text-uppercase fw-semibold text-body-secondary">Dance form</label>
+        <select id="evalDance" class="form-select">
+          <option selected disabled value="">Choose a dance form...</option>
+          <option value="Bharatnatyam">Bharatanatyam</option>
+          <option value="Kathak">Kathak</option>
+          <option value="kuchipudi">Kuchipudi</option>
+          <option value="Satriya">Sattriya</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="evalConf" class="form-label small text-uppercase fw-semibold text-body-secondary">Confidence threshold</label>
+        <input id="evalConf" type="number" class="form-control" min="0" max="1" step="0.05" value="{{ conf_threshold }}">
+      </div>
+      <div class="col-md-5">
+        <label for="evalFolder" class="form-label small text-uppercase fw-semibold text-body-secondary">Test folder</label>
+        <input id="evalFolder" type="file" class="form-control" webkitdirectory multiple>
+      </div>
+    </div>
+
+    <div class="hint mt-4">
+      <i class="bi bi-folder2-open"></i>
+      <div>
+        <strong>Folder layout:</strong> one sub-folder per mudra, named like the model's class, for example
+        <code>test/Pataka/img1.jpg</code>, <code>test/Mushti/img7.jpg</code>. Use images the model was <em>not</em> trained on, otherwise the score is too optimistic.
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+      <button id="evalRun" class="btn btn-primary px-4" disabled><i class="bi bi-play-fill me-1"></i> Run evaluation</button>
+      <span id="evalSummary" class="text-body-secondary small">No folder chosen yet.</span>
+    </div>
+
+    <div id="evalProgressWrap" class="mt-3 d-none">
+      <div class="progress" role="progressbar" aria-label="Evaluation progress"><div id="evalProgress" class="progress-bar" style="width: 0%"></div></div>
+      <div id="evalStatus" class="small text-body-secondary mt-2"></div>
+    </div>
+  </div>
+
+  <div id="evalMessage"></div>
+  <div id="evalResults"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/evaluate.js"></script>
+{% endblock %}

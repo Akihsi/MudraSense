@@ -12,6 +12,7 @@ from flask_cors import CORS
 from PIL import Image
 from werkzeug.utils import secure_filename
 
+from evaluation import score as score_predictions
 from model import MudraModel
 
 # ---------------- CONFIG ----------------
@@ -30,6 +31,7 @@ ALLOWED_VIDEO_EXT = {".mp4", ".mov", ".avi", ".mkv", ".webm", ".m4v"}
 MAX_VIDEO_SAMPLES = 300      # at ~1 sampled frame per second
 PREDICT_MAX_SIDE = 720       # longest side sent to the model (aspect ratio kept)
 THUMB_MAX_SIDE = 240         # longest side of thumbnails returned for video
+MAX_EVAL_BATCH = 200         # test images accepted per /api/evaluate/predict request
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
@@ -207,6 +209,11 @@ def library_redirect():
     return redirect(url_for("archive_page"))
 
 
+@app.route("/evaluate")
+def evaluate_page():
+    return render_template("evaluate.html", conf_threshold=CONF_THRESHOLD)
+
+
 @app.route("/jitsi")
 def jitsi_page():
     return render_template("jitsi.html")
@@ -290,6 +297,71 @@ def video_predict():
             cap.release()
         if os.path.exists(save_path):
             os.remove(save_path)
+
+
+# ---------------- API: ACCURACY EVALUATION ----------------
+def parse_conf(value):
+    """Confidence threshold from a request field, falling back to the app default."""
+    try:
+        return min(max(float(value), 0.0), 1.0)
+    except (TypeError, ValueError):
+        return CONF_THRESHOLD
+
+
+@app.route("/api/evaluate/predict", methods=["POST"])
+def evaluate_predict():
+    """Run the chosen model on a batch of labelled test images.
+
+    Form fields: dance, conf (optional), files[] (images) and labels[] (the true
+    mudra of each image, in the same order). Returns the top prediction per image;
+    the browser collects the batches and sends them to /api/evaluate/score.
+    """
+    files = request.files.getlist("files")
+    labels = request.form.getlist("labels")
+    if not files or len(files) != len(labels):
+        return error("send the same number of 'files' and 'labels'", 400)
+    if len(files) > MAX_EVAL_BATCH:
+        return error(f"at most {MAX_EVAL_BATCH} images per request", 400)
+
+    model, err = resolve_model(request.form.get("dance"))
+    if err:
+        return err
+    conf = parse_conf(request.form.get("conf"))
+
+    results, skipped = [], 0
+    for file, true_label in zip(files, labels):
+        try:
+            img = cv2.cvtColor(np.array(Image.open(file.stream).convert("RGB")), cv2.COLOR_RGB2BGR)
+        except Exception:
+            skipped += 1
+            continue
+        detections = model.predict_image(limit_side(img, PREDICT_MAX_SIDE), conf=conf)
+        top = detections[0] if detections else None
+        results.append({
+            "file": os.path.basename(file.filename or ""),
+            "true": true_label,
+            "pred": top["label"] if top else None,
+            "confidence": top["confidence"] if top else None,
+        })
+    return jsonify({"results": results, "skipped": skipped, "classes": model.class_names})
+
+
+@app.route("/api/evaluate/score", methods=["POST"])
+def evaluate_score():
+    """Turn collected predictions into accuracy, precision/recall, confusion and calibration."""
+    data = request.get_json(silent=True) or {}
+    records = data.get("records")
+    if not isinstance(records, list):
+        return error("'records' must be a list", 400)
+
+    model, err = resolve_model(data.get("dance"))
+    if err:
+        return err
+    try:
+        report = score_predictions(records, class_names=model.class_names)
+    except (KeyError, TypeError):
+        return error("each record needs 'true', 'pred' and 'confidence'", 400)
+    return jsonify(report)
 
 
 @app.errorhandler(413)

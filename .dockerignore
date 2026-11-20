@@ -1,0 +1,7 @@
+__MACOSX
+__pycache__
+*.pyc
+.DS_Store
+venv
+.git
+uploads/*.mp4

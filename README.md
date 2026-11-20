@@ -1,3 +1,9 @@
+---
+title: Kalakriti
+sdk: docker
+app_port: 7860
+---
+
 # Kalakriti
 
 **Kalakriti** is a Flask-based web application and API for recognizing classical Indian hand gestures (mudras) from images, video, or live camera frames using **Ultralytics YOLO models**. The project provides a small web UI, endpoints for image/video/live-frame prediction, and a mudra library (Excel/JSON) used by the UI.
